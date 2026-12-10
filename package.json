@@ -1,11 +1,11 @@
 {
   "name": "mini-message-board",
   "version": "1.0.0",
-  "description": "",
+  "description": "This is a project from the Odin curriculum that will put into practice with what I have learned so far in the NodeJs section of the course. This project will primarily focus on Node, Express, and EJS.",
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "start": "node --watch app.js",
+    "start": "node --env-file=.env app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

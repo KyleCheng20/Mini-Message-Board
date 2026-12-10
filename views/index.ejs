@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+    <body>
+        <main>
+            <section class="hero">
+                <p>miniBoard</p>
+                <h1>Mini Message Board</h1>
+                <p>Share your thoughts, concerns, or opinions with the world.</p>
+            </section>
+            <section class="messages">
+                <div class="messages-header">
+                    <h2>Messages</h2>
+                    <button class="sort-btn">Sort</button>
+                </div>
+                <div class="messages-container">
+                    <% messages.forEach(message => { %>
+                        <div class="message-card">
+                            <div class="message-top">
+                                <div class="name-date-container">
+                                    <p class="message-name"><%= message.user %></p>
+                                    <p class="message-time"><%= message.added.toLocaleDateString() %></p>
+                                </div>
+                                <button class="user-details-btn">User details</button>
+                            </div>
+                            <div class="message-body">
+                                <p class="message-text"><%= message.text %></p>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>

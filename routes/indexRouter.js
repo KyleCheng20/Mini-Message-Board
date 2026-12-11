@@ -39,15 +39,15 @@ indexRouter.get("/user/:username", (req, res) => {
 });
 
 indexRouter.post("/new", (req, res) => {
-  const newMessage = {
-    text: req.body.messageText,
-    user: req.body.username,
-    added: new Date()
-  }
+    const newMessage = {
+        text: req.body.messageText,
+        user: req.body.username,
+        added: new Date()
+    }
 
-  messages.push(newMessage);
+    messages.push(newMessage);
 
-  res.redirect("/");
+    res.redirect("/");
 });
 
 export default indexRouter;

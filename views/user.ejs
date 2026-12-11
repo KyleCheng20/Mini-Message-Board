@@ -22,7 +22,16 @@
                             <div class="user-message-card">
                                 <div class="user-message-card-top">
                                     <p class="user-message-name"><%= message.user %></p>
-                                    <p class="user-message-time"><%= message.added.toLocaleDateString() %></p>
+                                    <p class="user-message-time">
+                                        <%= message.added.toLocaleString("en-US", {
+                                            month: "short",
+                                            day: "numeric",
+                                            year: "numeric",
+                                            hour: "numeric",
+                                            minute: "2-digit",
+                                            hour12: true 
+                                        }) %>
+                                    </p>
                                 </div>
                                 <div class="user-message-body">
                                     <p class="user-message-text"><%= message.text %></p>

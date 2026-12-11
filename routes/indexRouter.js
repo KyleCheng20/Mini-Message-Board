@@ -21,11 +21,21 @@ const messages = [
 ];
 
 indexRouter.get("/", (req, res) => {
-    res.render("index", {messages: messages});
+    res.render("index", { messages: messages });
 });
 
 indexRouter.get("/new", (req, res) => {
-  res.render("form");
+    res.render("form");
+});
+
+indexRouter.get("/user/:username", (req, res) => {
+    const username = req.params.username;
+
+    const userMessages = messages.filter(message => {
+        return message.user === username;
+    });
+
+    res.render("user", { userMessages: userMessages, username: username });
 });
 
 indexRouter.post("/new", (req, res) => {

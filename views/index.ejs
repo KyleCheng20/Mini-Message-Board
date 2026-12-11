@@ -27,7 +27,7 @@
                                     <p class="message-name"><%= message.user %></p>
                                     <p class="message-time"><%= message.added.toLocaleDateString() %></p>
                                 </div>
-                                <button class="user-details-btn">User details</button>
+                                <a href="/user/<%= message.user %>" class="user-details-btn">User details</a>
                             </div>
                             <div class="message-body">
                                 <p class="message-text"><%= message.text %></p>

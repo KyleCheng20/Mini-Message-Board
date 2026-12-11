@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+    <body>
+        <%- include("partials/header") %>
+        <main>
+            <form action="/new" method="POST">
+                <div class="form-top">
+                    <h2>Post a new message</h2>
+                    <p>Fill in the details below to post a new message</p>
+                </div>
+                <div class="form-content">
+                    <div class="form-name-container">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="username" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-message-container">
+                        <label for="message">Message:</label>
+                        <textarea type="textarea" id="message" name="messageText" placeholder="Enter your message" required></textarea>
+                    </div>
+                </div>
+                <button type="submit">Submit message</button>
+            </form>
+            <a href="/" class="home-btn">Back Home</a>
+        </main>
+        <%- include("partials/footer") %>
+    </body>
+</html>

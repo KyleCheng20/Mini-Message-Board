@@ -24,4 +24,20 @@ indexRouter.get("/", (req, res) => {
     res.render("index", {messages: messages});
 });
 
+indexRouter.get("/new", (req, res) => {
+  res.render("form");
+});
+
+indexRouter.post("/new", (req, res) => {
+  const newMessage = {
+    text: req.body.messageText,
+    user: req.body.username,
+    added: new Date()
+  }
+
+  messages.push(newMessage);
+
+  res.redirect("/");
+});
+
 export default indexRouter;

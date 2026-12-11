@@ -12,19 +12,24 @@
             <section class="user-messages">
                 <div class="user-messages-top">
                     <h2>Viewing <%= username %>'s Messages</h2>
+                    <p><%= userMessages.length === 1 ? "1 message posted" : `${userMessages.length} messages posted` %> </p>
                 </div>
                 <div class="user-messages-container">
-                    <% userMessages.forEach(message => { %>
-                        <div class="user-message-card">
-                            <div class="user-message-card-top">
-                                <p class="user-message-name"><%= message.user %></p>
-                                <p class="user-message-time"><%= message.added.toLocaleDateString() %></p>
+                    <% if (userMessages.length === 0) { %>
+                        <p>This user has not posted any messages</p>
+                    <% } else { %>
+                        <% userMessages.forEach(message => { %>
+                            <div class="user-message-card">
+                                <div class="user-message-card-top">
+                                    <p class="user-message-name"><%= message.user %></p>
+                                    <p class="user-message-time"><%= message.added.toLocaleDateString() %></p>
+                                </div>
+                                <div class="user-message-body">
+                                    <p class="user-message-text"><%= message.text %></p>
+                                </div>
                             </div>
-                            <div class="user-message-body">
-                                <p class="user-message-text"><%= message.text %></p>
-                            </div>
-                        </div>
-                   <% }) %>
+                       <% }) %>
+                    <% } %>
                 </div>
             </section>
             <a href="/">Back Home</a>
